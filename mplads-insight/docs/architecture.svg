@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-labelledby="title description">
+  <title id="title">MPLADS Insight application architecture</title>
+  <desc id="description">A browser loads the React interface over HTTPS. The interface calls the FastAPI service, which validates sessions, CSRF and role scope before reaching project workflows, CSV reporting and the risk engine. The service persists data to SQLite. Render runs a Docker image built from a Node frontend stage and Python API stage.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1 L11 6 L1 11 Z" fill="#426456"/>
+    </marker>
+    <style>
+      .bg { fill: #f5f8f6; }
+      .frame { fill: #fff; stroke: #b7c9be; stroke-width: 2; }
+      .browser { fill: #e8f3ec; stroke: #8eb69b; }
+      .api { fill: #edf2fb; stroke: #94a8ce; }
+      .domain { fill: #fff; stroke: #c1ccc4; }
+      .analysis { fill: #fff5df; stroke: #dbb96f; }
+      .storage { fill: #e8f3ec; stroke: #8eb69b; }
+      .deploy { fill: #f0eef9; stroke: #aaa1cc; }
+      .label { font: 700 20px Arial, sans-serif; fill: #173c2b; }
+      .title { font: 700 28px Arial, sans-serif; fill: #183c2c; }
+      .body { font: 16px Arial, sans-serif; fill: #40564a; }
+      .small { font: 14px Arial, sans-serif; fill: #53675c; }
+      .arrow { fill: none; stroke: #426456; stroke-width: 3; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #82988a; stroke-width: 2; stroke-dasharray: 8 7; marker-end: url(#arrow); }
+      .pill { fill: #eaf3ed; stroke: #c7d9cc; }
+    </style>
+  </defs>
+  <rect class="bg" width="1440" height="1120" rx="20"/>
+  <text class="title" x="48" y="52">MPLADS Insight | Runtime architecture</text>
+  <text class="small" x="48" y="80">Single-origin web app • role-scoped oversight • synthetic public demo deployment</text>
+
+  <rect class="browser" x="285" y="110" width="870" height="125" rx="16" stroke-width="2"/>
+  <text class="label" x="320" y="146">Browser</text>
+  <text class="body" x="320" y="176">React 19 UI · Vite build · Recharts</text>
+  <text class="small" x="320" y="205">Dashboard · projects · alerts/reviews · analytics · CSV import/export · workspace</text>
+  <rect class="pill" x="900" y="137" width="220" height="67" rx="12"/>
+  <text class="small" x="919" y="163">Same-origin requests</text>
+  <text class="small" x="919" y="187">Session cookie + CSRF</text>
+
+  <path class="arrow" d="M720 236 L720 278"/>
+  <text class="small" x="740" y="262">HTTPS / HTML / assets / JSON</text>
+
+  <rect class="frame" x="70" y="285" width="1300" height="630" rx="20" stroke-width="3"/>
+  <text class="label" x="100" y="323">Render Web Service · Docker container · port 7860</text>
+
+  <rect class="api" x="105" y="345" width="1230" height="128" rx="14" stroke-width="2"/>
+  <text class="label" x="135" y="381">FastAPI application</text>
+  <text class="body" x="135" y="411">Origin check · security headers · session authentication · CSRF validation · request schemas</text>
+  <text class="small" x="135" y="444">Serves /api/*, /assets/* and the React entry point from one origin</text>
+
+  <path class="arrow" d="M720 475 L720 508"/>
+  <rect class="domain" x="105" y="516" width="370" height="142" rx="14" stroke-width="2"/>
+  <text class="label" x="130" y="552">Project workflows</text>
+  <text class="body" x="130" y="581">Projects · payments · progress</text>
+  <text class="body" x="130" y="607">assets · alerts · audit trail</text>
+  <text class="small" x="130" y="635">Pydantic validation and role guards</text>
+
+  <rect class="domain" x="535" y="516" width="370" height="142" rx="14" stroke-width="2"/>
+  <text class="label" x="560" y="552">Data exchange &amp; reports</text>
+  <text class="body" x="560" y="581">CSV template · import · export</text>
+  <text class="body" x="560" y="607">dashboard · filters · review history</text>
+  <text class="small" x="560" y="635">5 MB / 1,000 rows · validate before commit</text>
+
+  <rect class="analysis" x="965" y="516" width="370" height="142" rx="14" stroke-width="2"/>
+  <text class="label" x="990" y="552">Risk analysis</text>
+  <text class="body" x="990" y="581">Rules + Isolation Forest + K-Means</text>
+  <text class="body" x="990" y="607">Risk reasons · score · active alerts</text>
+  <text class="small" x="990" y="635">ML signals at 10+ projects; human review</text>
+
+  <path class="arrow" d="M290 660 L290 697"/>
+  <path class="arrow" d="M720 660 L720 697"/>
+  <path class="arrow" d="M1150 660 L1150 697"/>
+
+  <rect class="storage" x="105" y="706" width="1230" height="115" rx="14" stroke-width="2"/>
+  <text class="label" x="135" y="744">SQLite database · DATA_DIR/insight.sqlite3</text>
+  <text class="body" x="135" y="775">users / sessions · projects / payments / assets · alerts / reviews · audit · analysis_runs</text>
+  <text class="small" x="135" y="802">Foreign keys · WAL · bounded busy timeout · process-local serialized writes · one worker</text>
+
+  <path class="dash" d="M1150 659 C1150 850 510 850 510 822"/>
+  <text class="small" x="735" y="855">Analysis reads projects, updates scores/alerts, records each run</text>
+
+  <rect class="deploy" x="105" y="870" width="1230" height="160" rx="14" stroke-width="2"/>
+  <text class="label" x="135" y="908">Image build and startup</text>
+  <rect class="frame" x="135" y="928" width="535" height="76" rx="10"/>
+  <text class="body" x="157" y="958">Build stage: Node 22 + npm ci + Vite production bundle</text>
+  <text class="small" x="157" y="984">Copies compiled dist/ into the runtime image</text>
+  <rect class="frame" x="700" y="928" width="605" height="76" rx="10"/>
+  <text class="body" x="722" y="958">Runtime: Python 3.11 + FastAPI/Uvicorn + scikit-learn</text>
+  <text class="small" x="722" y="984">Non-root user · health check /api/health · DEMO_MODE=true on Render</text>
+
+  <text class="small" x="72" y="1073">Public demo uses synthetic seed data and ephemeral storage; it is not suitable for real records.</text>
+</svg>

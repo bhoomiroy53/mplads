@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mplads-insight-demo
+    runtime: docker
+    plan: free
+    rootDir: mplads-insight
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: DATA_DIR
+        value: /tmp/mplads-demo
+      - key: SECURE_COOKIES
+        value: "true"
